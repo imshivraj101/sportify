@@ -1,65 +1,76 @@
-import Image from "next/image";
+import MatchCard from "@/components/MatchCard";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-sky-200 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <div className="flex justify-between items-center bg-white rounded-2xl p-6 shadow-[8px_8px_16px_#b8d4f0,-8px_-8px_16px_#ffffff] border border-sky-100">
+            <h1 className="text-3xl font-bold text-black">
+              ⚡ Sports Tracker
+            </h1>
+            <button className="px-6 py-3 bg-white text-black font-bold rounded-xl shadow-[4px_4px_8px_#b8d4f0,-4px_-4px_8px_#ffffff] hover:shadow-[6px_6px_12px_#b8d4f0,-6px_-6px_12px_#ffffff] transition-all duration-300 border border-sky-100">
+              + Add Team
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Your Teams */}
+          <div className="bg-white rounded-2xl p-6 shadow-[8px_8px_16px_#b8d4f0,-8px_-8px_16px_#ffffff] border border-sky-100 col-span-1">
+            <h2 className="text-xl font-bold mb-4 text-black">🏆 Your Teams</h2>
+            <div className="flex flex-wrap gap-3">
+              {["RCB", "BARCA", "FC GOA"].map((team) => (
+                <div
+                  key={team}
+                  className="px-4 py-2 bg-white text-black font-bold rounded-lg shadow-[3px_3px_6px_#b8d4f0,-3px_-3px_6px_#ffffff] border border-sky-100"
+                >
+                  {team}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Live Matches */}
+          <div className="bg-white rounded-2xl p-6 shadow-[8px_8px_16px_#b8d4f0,-8px_-8px_16px_#ffffff] border border-sky-100 col-span-1 md:col-span-2">
+            <h2 className="text-xl font-bold mb-4 text-black">🔴 Live Matches</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <MatchCard />
+              <MatchCard />
+            </div>
+          </div>
+
+          {/* Standings */}
+          <div className="bg-white rounded-2xl p-6 shadow-[8px_8px_16px_#b8d4f0,-8px_-8px_16px_#ffffff] border border-sky-100 col-span-1 md:col-span-2 lg:col-span-3">
+            <h2 className="text-xl font-bold mb-4 text-black">📊 Standings</h2>
+            <div className="bg-sky-50 rounded-xl p-4 shadow-[inset_4px_4px_8px_#b8d4f0,inset_-4px_-4px_8px_#ffffff]">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-sky-200">
+                    <th className="text-left py-2 font-bold text-black">#</th>
+                    <th className="text-left py-2 font-bold text-black">Team</th>
+                    <th className="text-right py-2 font-bold text-black">Pts</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="hover:bg-sky-50 transition-colors">
+                    <td className="py-3 font-bold text-black">1</td>
+                    <td className="py-3 font-semibold text-black">Barcelona</td>
+                    <td className="py-3 text-right font-bold text-black">65</td>
+                  </tr>
+                  <tr className="hover:bg-sky-50 transition-colors">
+                    <td className="py-3 font-bold text-black">2</td>
+                    <td className="py-3 font-semibold text-black">Real Madrid</td>
+                    <td className="py-3 text-right font-bold text-black">62</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
